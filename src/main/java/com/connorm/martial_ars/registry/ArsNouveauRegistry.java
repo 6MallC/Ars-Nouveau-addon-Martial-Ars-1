@@ -26,8 +26,10 @@ public class ArsNouveauRegistry {
     public static void register(AbstractSpellPart spellPart){
         GlyphRegistry.registerSpell(spellPart);
         registeredSpells.add(spellPart);
-
-
+    }
+    private static void register(AbstractRitual ritual) {
+        RitualRegistry.registerRitual(ritual);
+        RITUALS.add(ritual);
     }
     public static List<AbstractRitual> RITUALS = new ArrayList<>();
 
@@ -42,10 +44,7 @@ public class ArsNouveauRegistry {
         register(new RitualRepair());
     }
 
-    private static void register(AbstractRitual ritual) {
-        RitualRegistry.registerRitual(ritual);
-        RITUALS.add(ritual);
-    }
+
     public static void registerPerks() {
         PerkRegistry.registerPerk(OriginRegenPerk.INSTANCE);
         PerkRegistry.registerPerk(OriginPowerPerk.INSTANCE);

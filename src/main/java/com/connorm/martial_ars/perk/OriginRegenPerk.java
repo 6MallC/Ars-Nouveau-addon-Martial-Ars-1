@@ -15,6 +15,9 @@ public class OriginRegenPerk extends Perk {
     public OriginRegenPerk(ResourceLocation key) {
         super(key);
     }
+
+
+
     @Override
     public @NotNull ItemAttributeModifiers applyAttributeModifiers(ItemAttributeModifiers modifiers, ItemStack stack, int slotValue, EquipmentSlotGroup equipmentSlotGroup) {
         return modifiers.withModifierAdded(PerkAttributes.MANA_REGEN_BONUS, new AttributeModifier(INSTANCE.getRegistryName(), 0.1 * slotValue, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), equipmentSlotGroup);

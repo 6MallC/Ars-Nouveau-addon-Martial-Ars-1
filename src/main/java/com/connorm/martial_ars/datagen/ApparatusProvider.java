@@ -57,7 +57,7 @@ public class ApparatusProvider extends ApparatusRecipeProvider {
                     .withPedestalItem(8,MartialRegistry.SourceIngot)
                     .build()
             );
-            recipes.add(builder()
+           /* recipes.add(builder()
                     .withResult(MartialRegistry.CONTAMINATIONPERK)
                     .withReagent(ItemsRegistry.BLANK_THREAD)
                     .withPedestalItem(3,ItemsRegistry.EARTH_ESSENCE)
@@ -75,6 +75,8 @@ public class ApparatusProvider extends ApparatusRecipeProvider {
                     .withPedestalItem(3,ItemsRegistry.AIR_ESSENCE)
                     .build()
             );
+
+            */
         }
 
     }

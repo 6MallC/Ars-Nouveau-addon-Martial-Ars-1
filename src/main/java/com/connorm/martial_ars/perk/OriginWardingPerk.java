@@ -2,7 +2,6 @@ package com.connorm.martial_ars.perk;
 
 import com.connorm.martial_ars.MartialArs;
 import com.hollingsworth.arsnouveau.api.perk.Perk;
-import com.hollingsworth.arsnouveau.api.perk.PerkAttributes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;

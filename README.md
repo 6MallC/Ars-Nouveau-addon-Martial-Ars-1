@@ -11,3 +11,6 @@ https://docs.google.com/document/d/1aJr5HIO7Ga9Nhj-FlKHB_uMROhewkBhXqIBJvDe85Sg/
 (the checklist tab)
 
 Welp see ya when i actually make this normal
+
+AI policy: "Not One Character Copied. Not one Pixel Generated."
+    I can use AI to assist in syntax errors, visualizing fundamental concepts and issues that still persist after I've exhausted all other resources but I cannot copy any code. As for generative AI for models, NO. Just no. Not a single pixel can be generated or used. 

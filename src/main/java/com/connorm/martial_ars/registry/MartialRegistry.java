@@ -111,7 +111,7 @@ import static net.minecraft.core.registries.Registries.SOUND_EVENT;
     public static final DeferredItem<Item> DiscountInlay = (DeferredItem<Item>) ITEMS.register("discount_inlay",
             () -> new Item(new Item.Properties()));
     // Threads
-    public static final DeferredItem<Item> OriginWixie = (DeferredItem<Item>) ITEMS.register("origin_thread_wixie",
+    /*public static final DeferredItem<Item> OriginWixie = (DeferredItem<Item>) ITEMS.register("origin_thread_wixie",
             () -> new Item(new Item.Properties()));
     public static final DeferredItem<Item> OriginBuncle = (DeferredItem<Item>) ITEMS.register("origin_thread_buncle",
             () -> new Item(new Item.Properties()));
@@ -138,6 +138,7 @@ import static net.minecraft.core.registries.Registries.SOUND_EVENT;
                 () -> new Item(new Item.Properties()));
         public static final DeferredItem<Item> ElectrocutionPERK = (DeferredItem<Item>) ITEMS.register("thread_electrocution",
                 () -> new Item(new Item.Properties()));
+                */
 
     // TOOLS
 

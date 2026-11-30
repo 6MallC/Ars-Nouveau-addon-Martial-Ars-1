@@ -1,12 +1,12 @@
 package com.connorm.martial_ars.perk;
 
 import com.connorm.martial_ars.MartialArs;
+import com.connorm.martial_ars.effect.MartialEffects;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
 import com.hollingsworth.arsnouveau.api.perk.IEffectResolvePerk;
 import com.hollingsworth.arsnouveau.api.perk.Perk;
 import com.hollingsworth.arsnouveau.api.perk.PerkInstance;
 import com.hollingsworth.arsnouveau.api.util.PerkUtil;
-import com.hollingsworth.arsnouveau.setup.registry.ModPotions;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -25,11 +25,11 @@ public class ContaminationPerk extends Perk implements IEffectResolvePerk {
 
         if (caster.hasEffect(MobEffects.POISON)) {
             caster.removeEffect(MobEffects.POISON);
-            caster.addEffect(new MobEffectInstance(ModPotions.IMMOLATE_EFFECT, 20 * 5, level - 1));
+            caster.addEffect(new MobEffectInstance(MartialEffects.CONTAMINATE_EFFECT, 20 * 5, level - 1));
         }
         if (caster.hasEffect(alexthw.ars_elemental.registry.ModPotions.VENOM)){
             caster.removeEffect(alexthw.ars_elemental.registry.ModPotions.VENOM);
-            caster.addEffect(new MobEffectInstance(ModPotions.IMMOLATE_EFFECT, 20 * 5, level + 1));
+            caster.addEffect(new MobEffectInstance(MartialEffects.CONTAMINATE_EFFECT, 20 * 5, level + 1));
 
 
         }

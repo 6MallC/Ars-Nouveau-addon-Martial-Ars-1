@@ -1,9 +1,9 @@
 {
   "type": "ars_nouveau:caster_tome",
   "color": {
+    "type": "ars_nouveau:constant",
     "b": 255,
     "g": 50,
-    "id": "ars_nouveau:constant",
     "r": 50
   },
   "flavour_text": "Cuts with this weapon seem to carry the inexorable might of ancient frost...",
@@ -22,9 +22,9 @@
   ],
   "spellData": {
     "color": {
+      "type": "ars_nouveau:constant",
       "b": 255,
       "g": 50,
-      "id": "ars_nouveau:constant",
       "r": 50
     },
     "name": "Ice Flume",

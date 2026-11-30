@@ -2,9 +2,17 @@ package com.connorm.martial_ars.datagen;
 
 import com.connorm.martial_ars.MartialArs;
 import com.connorm.martial_ars.registry.MartialRegistry;
+import com.google.common.base.Preconditions;
+import com.hollingsworth.arsnouveau.api.registry.PerkRegistry;
+import com.hollingsworth.arsnouveau.common.items.PerkItem;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+import static com.hollingsworth.arsnouveau.setup.registry.RegistryHelper.getRegistryName;
 
 public class MAItemModelProvider extends ItemModelProvider {
     public MAItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
@@ -27,19 +35,6 @@ public class MAItemModelProvider extends ItemModelProvider {
         basicItem(MartialRegistry.WATERBAGEL.get());
         basicItem(MartialRegistry.MAGESSHADES.get());
         basicItem(MartialRegistry.MISTBREAKER.get());
-        basicItem(MartialRegistry.OriginWixie.get());
-        basicItem(MartialRegistry.OriginWhirli.get());
-        basicItem(MartialRegistry.OriginDrygmy.get());
-        basicItem(MartialRegistry.OriginBuncle.get());
-        basicItem(MartialRegistry.OriginRegen.get());
-        basicItem(MartialRegistry.OriginSpellPower.get());
-        basicItem(MartialRegistry.OriginGolem.get());
-        basicItem(MartialRegistry.OriginWarding.get());
-        basicItem(MartialRegistry.OriginTotem.get());
-        basicItem(MartialRegistry.OriginBlank.get());
-        basicItem(MartialRegistry.CONTAMINATIONPERK.get());
-        basicItem(MartialRegistry.EvaporationPERK.get());
-        basicItem(MartialRegistry.ElectrocutionPERK.get());
 
 
 
@@ -47,5 +42,22 @@ public class MAItemModelProvider extends ItemModelProvider {
         // Handheld
         handheldItem(MartialRegistry.ARMAMENT.get());
 
+
+
+        for (PerkItem i : PerkRegistry.getPerkItemMap().values()) {
+            try {
+                if (i.perk.getRegistryName().getNamespace().equals(MartialArs.MODID))
+                    getBuilder(i.perk.getRegistryName().getPath()).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", itemTexture(i));
+            } catch (Exception e) {
+                System.out.println("No texture for " + i);
+            }
+        }
+    }
+    private ResourceLocation registryName(final Item item) {
+        return Preconditions.checkNotNull(getRegistryName(item), "Item %s has a null registry name", item);
+    }
+    private ResourceLocation itemTexture(final Item item) {
+        final ResourceLocation name = registryName(item);
+        return ResourceLocation.fromNamespaceAndPath(name.getNamespace(), "item" + "/" + name.getPath());
     }
 }
