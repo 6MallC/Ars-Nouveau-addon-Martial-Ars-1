@@ -1,6 +1,7 @@
 package com.connorm.martial_ars.perk;
 
 import com.connorm.martial_ars.MartialArs;
+import com.connorm.martial_ars.effect.MartialEffects;
 import com.hollingsworth.arsnouveau.api.event.SpellCastEvent;
 import com.hollingsworth.arsnouveau.api.perk.IEffectResolvePerk;
 import com.hollingsworth.arsnouveau.api.perk.Perk;
@@ -25,7 +26,7 @@ public class ElectrocutionPerk extends Perk implements IEffectResolvePerk {
 
         if (caster.hasEffect(ModPotions.SHOCKED_EFFECT)){
             caster.removeEffect(ModPotions.SHOCKED_EFFECT);
-            caster.addEffect(new MobEffectInstance(ModPotions.IMMOLATE_EFFECT, 20 * 5, level - 1));
+            caster.addEffect(new MobEffectInstance(MartialEffects.ELECTROCUTE_EFFECT, 20 * 5, level - 1));
 
         }
 

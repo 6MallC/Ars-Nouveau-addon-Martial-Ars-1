@@ -37,6 +37,9 @@ public class ArcaneForgeEntity extends BlockEntity implements MenuProvider {
             }
         }
 
+
+
+
         @Override
         public boolean isItemValid(int slot, @NotNull ItemStack stack){
             switch (slot){
@@ -65,6 +68,7 @@ public class ArcaneForgeEntity extends BlockEntity implements MenuProvider {
             inv.setItem(i, inventory.getStackInSlot(i));
         }
 
+        assert this.level != null;
         Containers.dropContents(this.level, this.worldPosition, inv);
     }
 
@@ -79,6 +83,8 @@ public class ArcaneForgeEntity extends BlockEntity implements MenuProvider {
         super.loadAdditional(tag, registries);
         inventory.deserializeNBT(registries, tag.getCompound("inventory"));
     }
+
+
 
     @Nullable
     @Override

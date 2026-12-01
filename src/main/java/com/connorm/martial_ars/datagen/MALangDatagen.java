@@ -1,12 +1,21 @@
 package com.connorm.martial_ars.datagen;
 
 import com.connorm.martial_ars.MartialArs;
+import com.hollingsworth.arsnouveau.api.registry.GlyphRegistry;
 import com.hollingsworth.arsnouveau.api.registry.PerkRegistry;
 import com.hollingsworth.arsnouveau.api.registry.RitualRegistry;
+import com.hollingsworth.arsnouveau.api.spell.AbstractAugment;
+import com.hollingsworth.arsnouveau.api.spell.AbstractSpellPart;
+import com.hollingsworth.arsnouveau.common.items.Glyph;
 import com.hollingsworth.arsnouveau.common.items.PerkItem;
 import com.hollingsworth.arsnouveau.common.items.RitualTablet;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.data.LanguageProvider;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.function.Supplier;
 
 public class MALangDatagen extends LanguageProvider {
 
@@ -92,7 +101,24 @@ public class MALangDatagen extends LanguageProvider {
                 add("item.martial_ars." + i.perk.getRegistryName().getPath(), i.perk.getLangName());
             }
         }
+        for (Supplier<Glyph> supplier : GlyphRegistry.getGlyphItemMap().values()) {
+            Glyph glyph = supplier.get();
+            AbstractSpellPart spellPart = glyph.spellPart;
+            ResourceLocation registryName = glyph.spellPart.getRegistryName();
+            if (registryName.getNamespace().equals(MartialArs.MODID)) {
+                add("martial_ars.glyph_desc." + registryName.getPath(), spellPart.getBookDescription());
+                add("martial_ars.glyph_name." + registryName.getPath(), spellPart.getName());
+
+                Map<AbstractAugment, String> augmentDescriptions = new HashMap<>();
+                spellPart.addAugmentDescriptions(augmentDescriptions);
+
+                for (AbstractAugment augment : augmentDescriptions.keySet()) {
+                    add("ars_nouveau.augment_desc." + registryName.getPath() + "_" + augment.getRegistryName().getPath(), augmentDescriptions.get(augment));
+                }
+            }
         }
     }
+}
+
 
 

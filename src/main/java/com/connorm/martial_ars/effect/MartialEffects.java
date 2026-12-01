@@ -22,10 +22,10 @@ public class MartialEffects {
     public static final Holder<MobEffect> REPAIR_EFFECT = MOB_EFFECTS.register("repairing",
             () -> new RepairEffect(MobEffectCategory.BENEFICIAL, 20021));
     public static final Holder<MobEffect> WEAK_KNEES_EFFECT = MOB_EFFECTS.register("fall_vulnerability",
-            () -> new PublicEffect(MobEffectCategory.HARMFUL, 20021).addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, ArsNouveau.prefix("safe_fall_distance"), 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));;
+            () -> new PublicEffect(MobEffectCategory.HARMFUL, 20021).addAttributeModifier(Attributes.SAFE_FALL_DISTANCE, ArsNouveau.prefix("safe_fall_distance"), 0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     public static final Holder<MobEffect> CONTAMINATE_EFFECT = MOB_EFFECTS.register("contaminate_effect",
             () -> new PublicEffect(MobEffectCategory.BENEFICIAL, 20021));
-    public static final Holder<MobEffect> EVAPORATE_PEFFECT = MOB_EFFECTS.register("evaporate_effect",
+    public static final Holder<MobEffect> EVAPORATE_EFFECT = MOB_EFFECTS.register("evaporate_effect",
             () -> new PublicEffect(MobEffectCategory.BENEFICIAL, 20021));
     public static final Holder<MobEffect> ELECTROCUTE_EFFECT = MOB_EFFECTS.register("electrocute_effect",
             () -> new PublicEffect(MobEffectCategory.BENEFICIAL, 20021));

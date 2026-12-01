@@ -1,5 +1,7 @@
 package com.connorm.martial_ars.registry;
 
+import com.connorm.martial_ars.glyphs.EffectRefraction;
+import com.connorm.martial_ars.glyphs.EffectResonance;
 import com.connorm.martial_ars.glyphs.TestEffect;
 import com.connorm.martial_ars.perk.*;
 import com.connorm.martial_ars.ritual.RitualRepair;
@@ -17,12 +19,7 @@ public class ArsNouveauRegistry {
 
     public static List<AbstractSpellPart> registeredSpells = new ArrayList<>(); //this will come handy for datagen
 
-    public static void registerGlyphs(){
-        register(TestEffect.INSTANCE);
-    }
-    public static void registerSounds(){
-        SpellSoundRegistry.registerSpellSound(MartialRegistry.EXAMPLE_SPELL_SOUND);
-    }
+
     public static void register(AbstractSpellPart spellPart){
         GlyphRegistry.registerSpell(spellPart);
         registeredSpells.add(spellPart);
@@ -38,6 +35,17 @@ public class ArsNouveauRegistry {
         registerRituals();
         registerPerks();
 
+    }
+
+    public static void registerGlyphs(){
+        // no datagen here... yet
+        register(TestEffect.INSTANCE);
+        register(EffectRefraction.INSTANCE);
+        register(EffectResonance.INSTANCE);
+    }
+
+    public static void registerSounds(){
+        SpellSoundRegistry.registerSpellSound(MartialRegistry.EXAMPLE_SPELL_SOUND);
     }
 
     private static void registerRituals() {

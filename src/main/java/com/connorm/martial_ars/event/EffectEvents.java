@@ -58,8 +58,8 @@ public class EffectEvents {
     }
     @SubscribeEvent
     public static void waterSpellDamage(SpellDamageEvent.Pre e) {
-        if (e.damageSource.is(DamageTypeTags.IS_DROWNING) && e.caster.hasEffect(MartialEffects.EVAPORATE_PEFFECT)) {
-            e.damage += 2 * (e.caster.getEffect(MartialEffects.EVAPORATE_PEFFECT).getAmplifier() + 1);
+        if (e.damageSource.is(DamageTypeTags.IS_DROWNING) && e.caster.hasEffect(MartialEffects.EVAPORATE_EFFECT)) {
+            e.damage += 2 * (e.caster.getEffect(MartialEffects.EVAPORATE_EFFECT).getAmplifier() + 1);
         }
     }
 }
