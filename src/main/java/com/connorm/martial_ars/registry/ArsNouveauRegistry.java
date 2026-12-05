@@ -18,7 +18,7 @@ import java.util.List;
 public class ArsNouveauRegistry {
 
     public static List<AbstractSpellPart> registeredSpells = new ArrayList<>(); //this will come handy for datagen
-
+    public static List<AbstractRitual> RITUALS = new ArrayList<>();
 
     public static void register(AbstractSpellPart spellPart){
         GlyphRegistry.registerSpell(spellPart);
@@ -28,7 +28,7 @@ public class ArsNouveauRegistry {
         RitualRegistry.registerRitual(ritual);
         RITUALS.add(ritual);
     }
-    public static List<AbstractRitual> RITUALS = new ArrayList<>();
+
 
     public static void init() {
         // apiregistry is where these are stored
