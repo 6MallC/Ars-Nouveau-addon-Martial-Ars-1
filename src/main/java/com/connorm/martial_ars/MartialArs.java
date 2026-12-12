@@ -59,6 +59,7 @@ public class MartialArs {
         modEventBus.addListener(this::clientSetup);
         MartialBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         MartialMenuTypes.MENUS.register(modEventBus);
+        MartialRegistry.registerRegistries(modEventBus);
 
     }
     private void clientSetup(final FMLClientSetupEvent evt) {
