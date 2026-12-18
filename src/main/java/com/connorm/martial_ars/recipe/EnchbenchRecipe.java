@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-public record ArcaneForgeRecipe(List<SizedInput> ingredients, ItemStack result) implements Recipe<ArcaneForgeInput> {
+public record EnchbenchRecipe(List<SizedInput> ingredients, ItemStack result) implements Recipe<EnchbenchInput> {
 
     // several sources used as a baseline. thanks to HazenNStuff for this one
 
@@ -50,12 +50,12 @@ public record ArcaneForgeRecipe(List<SizedInput> ingredients, ItemStack result) 
 
 
     @Override
-    public boolean matches(ArcaneForgeInput input, Level level) {
+    public boolean matches(EnchbenchInput input, Level level) {
         return findAssignment(input) != null;
     }
 
     @Nullable
-    public int[] findAssignment(ArcaneForgeInput input) {
+    public int[] findAssignment(EnchbenchInput input) {
         if (ingredients.isEmpty() || ingredients.size() > MAX_INGREDIENTS) return null;
 
         List<Integer> filled = new ArrayList<>(MAX_INGREDIENTS);
@@ -72,7 +72,7 @@ public record ArcaneForgeRecipe(List<SizedInput> ingredients, ItemStack result) 
         return solve(input, filled, used, assignment, 0) ? assignment : null;
     }
 
-    private boolean solve(ArcaneForgeInput input, List<Integer> filled, boolean[] used, int[] assignment, int index) {
+    private boolean solve(EnchbenchInput input, List<Integer> filled, boolean[] used, int[] assignment, int index) {
         if (index >= ingredients.size()) return true;
 
         SizedInput ingredient = ingredients.get(index);
@@ -92,7 +92,7 @@ public record ArcaneForgeRecipe(List<SizedInput> ingredients, ItemStack result) 
     }
 
     @Override
-    public ItemStack assemble(ArcaneForgeInput arcaneForgeInput, HolderLookup.Provider provider) {
+    public ItemStack assemble(EnchbenchInput benchInput, HolderLookup.Provider provider) {
         return  result.copy();
     }
 
@@ -117,44 +117,44 @@ public record ArcaneForgeRecipe(List<SizedInput> ingredients, ItemStack result) 
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return MartialRecipes.ARCANEFORGE_SERIALIZER.get();
+        return MartialRecipes.ENCHBENCH_SERIALIZER.get();
     }
 
     @Override
     public RecipeType<?> getType() {
-        return MartialRecipes.ARCANEFORGE_TYPE.get();
+        return MartialRecipes.ENCHBENCH_TYPE.get();
     }
-    public static class Serializer implements RecipeSerializer<ArcaneForgeRecipe> {
+    public static class Serializer implements RecipeSerializer<EnchbenchRecipe> {
 
-        public static final MapCodec<ArcaneForgeRecipe> CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
+        public static final MapCodec<EnchbenchRecipe> CODEC = RecordCodecBuilder.mapCodec(builder -> builder.group(
                 SizedInput.CODEC.listOf().fieldOf("ingredients").flatXmap(list -> {
                     if (list.isEmpty()) {
-                        return DataResult.error(() -> "A Star Forge recipe needs at least one ingredient");
+                        return DataResult.error(() -> "An Enchanter's Workbench recipe needs at least one ingredient");
                     }
                     if (list.size() > MAX_INGREDIENTS) {
-                        return DataResult.error(() -> "A Star Forge recipe accepts at most "
+                        return DataResult.error(() -> "An Enchanter's Workbench recipe accepts at most "
                                 + MAX_INGREDIENTS + " ingredients, got " + list.size());
                     }
                     return DataResult.success(list);
-                }, DataResult::success).forGetter(ArcaneForgeRecipe::ingredients),
+                }, DataResult::success).forGetter(EnchbenchRecipe::ingredients),
 
-                ItemStack.CODEC.fieldOf("result").forGetter(ArcaneForgeRecipe::result)
+                ItemStack.CODEC.fieldOf("result").forGetter(EnchbenchRecipe::result)
 
-        ).apply(builder, ArcaneForgeRecipe::new));
+        ).apply(builder, EnchbenchRecipe::new));
 
         @Override
-        public MapCodec<ArcaneForgeRecipe> codec() {
+        public MapCodec<EnchbenchRecipe> codec() {
             return CODEC;
         }
 
-        public static final StreamCodec<RegistryFriendlyByteBuf, ArcaneForgeRecipe> STREAM_CODEC =
+        public static final StreamCodec<RegistryFriendlyByteBuf, EnchbenchRecipe> STREAM_CODEC =
                 StreamCodec.composite(
-                        SizedInput.STREAM_CODEC.apply(ByteBufCodecs.list()), ArcaneForgeRecipe::ingredients,
-                        ItemStack.STREAM_CODEC, ArcaneForgeRecipe::result,
-                        ArcaneForgeRecipe::new);
+                        SizedInput.STREAM_CODEC.apply(ByteBufCodecs.list()), EnchbenchRecipe::ingredients,
+                        ItemStack.STREAM_CODEC, EnchbenchRecipe::result,
+                        EnchbenchRecipe::new);
 
         @Override
-        public StreamCodec<RegistryFriendlyByteBuf, ArcaneForgeRecipe> streamCodec() {
+        public StreamCodec<RegistryFriendlyByteBuf, EnchbenchRecipe> streamCodec() {
             return STREAM_CODEC;
         }
     }

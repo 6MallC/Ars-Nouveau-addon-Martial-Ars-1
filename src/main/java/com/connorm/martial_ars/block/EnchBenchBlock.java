@@ -1,6 +1,6 @@
 package com.connorm.martial_ars.block;
 
-import com.connorm.martial_ars.block.entity.ArcaneForgeEntity;
+import com.connorm.martial_ars.block.entity.EnchBenchEntity;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,13 +27,13 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-public class ArcaneForgeBlock extends BaseEntityBlock {
+public class EnchBenchBlock extends BaseEntityBlock {
     public static final VoxelShape SHAPE = Block.box(1,1,1,15,12,15);
     public static final VoxelShape SHAPE2 = Block.box(-8,12,-4,24,20,15);
     public static final VoxelShape BLOCK = Shapes.or(SHAPE,SHAPE2);
     public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
-public static final MapCodec<ArcaneForgeBlock> CODEC = simpleCodec(ArcaneForgeBlock::new);
-    public ArcaneForgeBlock(Properties properties) {
+public static final MapCodec<EnchBenchBlock> CODEC = simpleCodec(EnchBenchBlock::new);
+    public EnchBenchBlock(Properties properties) {
         super(properties);
     }
 
@@ -58,7 +58,7 @@ protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockSt
 }
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
-        return new ArcaneForgeEntity(blockPos, blockState);
+        return new EnchBenchEntity(blockPos, blockState);
     }
     @Override
     protected RenderShape getRenderShape(BlockState state){
@@ -67,7 +67,7 @@ protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockSt
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos ,BlockState newState, boolean movedbypiston){
         if(state.getBlock() != newState.getBlock()) {
-            if (level.getBlockEntity(pos) instanceof ArcaneForgeEntity pedestalBlockEntity) {
+            if (level.getBlockEntity(pos) instanceof EnchBenchEntity pedestalBlockEntity) {
                 pedestalBlockEntity.drops();
                 level.updateNeighbourForOutputSignal(pos, this);
             }
@@ -77,7 +77,7 @@ protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockSt
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (level.getBlockEntity(pos) instanceof ArcaneForgeEntity forge) {
+        if (level.getBlockEntity(pos) instanceof EnchBenchEntity forge) {
             if (!level.isClientSide()) {
                  player.openMenu(new SimpleMenuProvider(forge, Component.literal("arcaneforge")), pos);
                 return ItemInteractionResult.SUCCESS;

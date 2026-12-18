@@ -1,7 +1,7 @@
 package com.connorm.martial_ars.registry;
 import com.alexthw.sauce.registry.ModRegistry;
 import com.connorm.martial_ars.MartialArs;
-import com.connorm.martial_ars.block.ArcaneForgeBlock;
+import com.connorm.martial_ars.block.EnchBenchBlock;
 import com.connorm.martial_ars.item.*;
 import com.connorm.martial_ars.item.curio.bangles.AirBagles;
 import com.connorm.martial_ars.item.curio.bangles.EarthBagles;
@@ -288,8 +288,8 @@ import static net.minecraft.core.registries.Registries.SOUND_EVENT;
                     .requiresCorrectToolForDrops()
                     .sound(SoundType.AMETHYST)));
 
-    public static final DeferredBlock<Block> ARCANEFORGE = registerBlock("arcane_forge",
-            () -> new ArcaneForgeBlock(BlockBehaviour.Properties.of().noOcclusion()));
+    public static final DeferredBlock<Block> ENCHBENCH = registerBlock("arcane_forge",
+            () -> new EnchBenchBlock(BlockBehaviour.Properties.of().noOcclusion()));
 
     public static void registerRegistries(IEventBus bus) {
         BLOCKS.register(bus);

@@ -5,7 +5,7 @@ import com.connorm.martial_ars.item.entity.client.curio.MagesShadesRenderer;
 import com.connorm.martial_ars.component.ModDataComponents;
 import com.connorm.martial_ars.effect.MartialEffects;
 import com.connorm.martial_ars.gui.MartialMenuTypes;
-import com.connorm.martial_ars.gui.custom.ForgeScreen;
+import com.connorm.martial_ars.gui.custom.BenchScreen;
 import com.connorm.martial_ars.item.entity.MartialItemEntities;
 import com.connorm.martial_ars.item.entity.client.KunaiProjectileModel;
 import com.connorm.martial_ars.item.entity.client.KunaiProjectileRenderer;
@@ -59,7 +59,7 @@ public class MartialArs {
         modEventBus.addListener(this::clientSetup);
         MartialBlockEntities.BLOCK_ENTITIES.register(modEventBus);
         MartialMenuTypes.MENUS.register(modEventBus);
-        MartialRegistry.registerRegistries(modEventBus);
+
 
     }
     private void clientSetup(final FMLClientSetupEvent evt) {
@@ -102,7 +102,7 @@ public static class ClientModEvents{
         }
         @SubscribeEvent
         public static void registerScreens(RegisterMenuScreensEvent event) {
-         event.register(MartialMenuTypes.FORGE_MENU.get(), ForgeScreen::new);
+         event.register(MartialMenuTypes.FORGE_MENU.get(), BenchScreen::new);
         }
     }
 }

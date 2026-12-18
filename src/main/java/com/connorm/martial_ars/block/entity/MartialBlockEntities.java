@@ -13,9 +13,9 @@ public class MartialBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, MartialArs.MODID);
 
-    public static final Supplier<BlockEntityType<ArcaneForgeEntity>> FORGE_BE =
+    public static final Supplier<BlockEntityType<EnchBenchEntity>> BENCH_BE =
             BLOCK_ENTITIES.register("forge_be", () -> BlockEntityType.Builder.of(
-                    ArcaneForgeEntity::new, MartialRegistry.ARCANEFORGE.get()).build(null));
+                    EnchBenchEntity::new, MartialRegistry.ENCHBENCH.get()).build(null));
 
     public static void register(IEventBus eventBus) {
         BLOCK_ENTITIES.register(eventBus);

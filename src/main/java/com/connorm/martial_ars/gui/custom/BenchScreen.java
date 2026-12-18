@@ -9,11 +9,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public class ForgeScreen extends AbstractContainerScreen<ForgeMenu> {
+public class BenchScreen extends AbstractContainerScreen<BenchMenu> {
     private static final ResourceLocation CRAFTGUI =
             ResourceLocation.fromNamespaceAndPath(MartialArs.MODID, "textures/gui/forge_craft_gui.png");
 
-    public ForgeScreen(ForgeMenu menu, Inventory playerInventory, Component title) {
+    public BenchScreen(BenchMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
     }
 

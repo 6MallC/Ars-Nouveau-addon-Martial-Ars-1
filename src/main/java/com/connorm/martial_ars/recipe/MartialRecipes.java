@@ -18,10 +18,10 @@ public class MartialRecipes {
         RECIPE_TYPES.register(eventBus);
         RECIPE_SERIALIZERS.register(eventBus);
     }
-    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<ArcaneForgeRecipe>> ARCANEFORGE_SERIALIZER =
-            RECIPE_SERIALIZERS.register("arcaneforge", ArcaneForgeRecipe.Serializer::new);
-    public static final DeferredHolder<RecipeType<?>, RecipeType<ArcaneForgeRecipe>> ARCANEFORGE_TYPE =
-            RECIPE_TYPES.register("arcaneforge", registry -> new RecipeType<ArcaneForgeRecipe>() {
+    public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<EnchbenchRecipe>> ENCHBENCH_SERIALIZER =
+            RECIPE_SERIALIZERS.register("arcaneforge", EnchbenchRecipe.Serializer::new);
+    public static final DeferredHolder<RecipeType<?>, RecipeType<EnchbenchRecipe>> ENCHBENCH_TYPE =
+            RECIPE_TYPES.register("arcaneforge", registry -> new RecipeType<EnchbenchRecipe>() {
                 @Override
                 public String toString() {
                     return registry.toString();

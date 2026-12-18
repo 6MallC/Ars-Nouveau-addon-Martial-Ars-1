@@ -1,6 +1,6 @@
 package com.connorm.martial_ars.gui.custom;
 
-import com.connorm.martial_ars.block.entity.ArcaneForgeEntity;
+import com.connorm.martial_ars.block.entity.EnchBenchEntity;
 import com.connorm.martial_ars.gui.MartialMenuTypes;
 import com.connorm.martial_ars.registry.MartialRegistry;
 import net.minecraft.network.FriendlyByteBuf;
@@ -14,16 +14,16 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
-public class ForgeMenu extends AbstractContainerMenu {
-    private final ArcaneForgeEntity ent;
+public class BenchMenu extends AbstractContainerMenu {
+    private final EnchBenchEntity ent;
     private final Level lvl;
 
-    public ForgeMenu(int containerId, Inventory inv, FriendlyByteBuf extradata) {
+    public BenchMenu(int containerId, Inventory inv, FriendlyByteBuf extradata) {
         this(containerId, inv, inv.player.level().getBlockEntity(extradata.readBlockPos()));
     }
-    public ForgeMenu(int containerId, Inventory inv, BlockEntity blockEntity){
+    public BenchMenu(int containerId, Inventory inv, BlockEntity blockEntity){
         super(MartialMenuTypes.FORGE_MENU.get(), containerId);
-        this.ent = ((ArcaneForgeEntity) blockEntity);
+        this.ent = ((EnchBenchEntity) blockEntity);
         this.lvl = inv.player.level();
 
         addPlayerInventory(inv);
@@ -42,7 +42,7 @@ public class ForgeMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player player) {
         return stillValid(ContainerLevelAccess.create(lvl,ent.getBlockPos()),
-            player, MartialRegistry.ARCANEFORGE.get());
+            player, MartialRegistry.ENCHBENCH.get());
     }
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {

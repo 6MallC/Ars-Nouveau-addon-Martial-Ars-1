@@ -5,7 +5,7 @@ import net.minecraft.world.item.crafting.RecipeInput;
 
 import java.util.List;
 
-public record ArcaneForgeInput(List<ItemStack> mainItems) implements RecipeInput {
+public record EnchbenchInput(List<ItemStack> mainItems) implements RecipeInput {
 
         @Override
         public ItemStack getItem(int index) {

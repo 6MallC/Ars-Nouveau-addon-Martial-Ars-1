@@ -135,6 +135,7 @@ public class MABladeCasterTomeProvider extends CasterTomeProvider {
     }
 
     @Override
+    // why is this needed?
     public @NotNull String getName() {
         return "Martial Ars Caster Tomes Datagen";
     }

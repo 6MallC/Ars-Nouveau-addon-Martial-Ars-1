@@ -1,7 +1,7 @@
 package com.connorm.martial_ars.gui;
 
 import com.connorm.martial_ars.MartialArs;
-import com.connorm.martial_ars.gui.custom.ForgeMenu;
+import com.connorm.martial_ars.gui.custom.BenchMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
@@ -15,8 +15,8 @@ public class MartialMenuTypes {
     public static final DeferredRegister<MenuType<?>> MENUS =
             DeferredRegister.create(Registries.MENU, MartialArs.MODID);
 
-    public static final DeferredHolder<MenuType<?>, MenuType<ForgeMenu>> FORGE_MENU =
-            registerMenuType("arcane_forge_menu", ForgeMenu::new);
+    public static final DeferredHolder<MenuType<?>, MenuType<BenchMenu>> FORGE_MENU =
+            registerMenuType("arcane_forge_menu", BenchMenu::new);
 
 
     private static <T extends AbstractContainerMenu>DeferredHolder<MenuType<?>,MenuType<T>> registerMenuType(String name,

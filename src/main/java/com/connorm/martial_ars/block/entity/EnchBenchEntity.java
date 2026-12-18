@@ -1,6 +1,6 @@
 package com.connorm.martial_ars.block.entity;
 
-import com.connorm.martial_ars.gui.custom.ForgeMenu;
+import com.connorm.martial_ars.gui.custom.BenchMenu;
 import com.connorm.martial_ars.util.MartialTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 
-public class ArcaneForgeEntity extends BlockEntity implements MenuProvider {
+public class EnchBenchEntity extends BlockEntity implements MenuProvider {
     public final ItemStackHandler inventory = new ItemStackHandler(4) {
         @Override
         protected int getStackLimit(int slot, ItemStack stack) {
@@ -57,8 +57,8 @@ public class ArcaneForgeEntity extends BlockEntity implements MenuProvider {
     };
 
 
-    public ArcaneForgeEntity(BlockPos pos, BlockState blockState) {
-        super(MartialBlockEntities.FORGE_BE.get(), pos, blockState);
+    public EnchBenchEntity(BlockPos pos, BlockState blockState) {
+        super(MartialBlockEntities.BENCH_BE.get(), pos, blockState);
     }
 
 
@@ -101,9 +101,10 @@ public class ArcaneForgeEntity extends BlockEntity implements MenuProvider {
     public Component getDisplayName() {
         return Component.literal("arcaneforge");
     }
+// to lazy to update that one, it gets to stay as a reminder
 
     @Override
     public @org.jetbrains.annotations.Nullable AbstractContainerMenu createMenu(int i, Inventory inventory, Player player) {
-        return new ForgeMenu(i,inventory,this);
+        return new BenchMenu(i,inventory,this);
     }
 }
